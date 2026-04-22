@@ -1,0 +1,24 @@
+{
+  "name": "workshop-state-machine",
+  "version": "1.0.0",
+  "description": "A practical State Machine workshop with TypeScript",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "scenario1": "ts-node src/scenario1/run.scenario",
+    "clean": "rm -rf dist coverage"
+  },
+  "keywords": [
+    "state-machine",
+    "typescript",
+    "workshop"
+  ],
+  "author": "hanumanum",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
+
