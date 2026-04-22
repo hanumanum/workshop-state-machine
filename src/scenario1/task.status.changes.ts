@@ -11,56 +11,56 @@ export const TERMINAL_STATUSES: ReadonlySet<TaskStatus> = new Set([
   TaskStatus.Cancelled,
 ]);
 
-export type Ticket = {
+export type Task = {
   id: string;
   title: string;
   status: TaskStatus;
   /** Status values **before** each successful change — never includes the current `status`. */
-  ticketHistory: TaskStatus[];
+  taskHistory: TaskStatus[];
 };
 
 export type Outcome = { accepted: boolean; reason?: string };
 
-export function createTicket(id: string, title: string): Ticket {
+export function createTask(id: string, title: string): Task {
   return {
     id,
     title,
     status: TaskStatus.Backlog,
-    ticketHistory: [],
+    taskHistory: [],
   };
 }
 
-function recordPreviousThenSet(ticket: Ticket, newStatus: TaskStatus): void {
-  ticket.ticketHistory.push(ticket.status);
-  ticket.status = newStatus;
+function recordPreviousThenSet(task: Task, newStatus: TaskStatus): void {
+  task.taskHistory.push(task.status);
+  task.status = newStatus;
 }
 
-export function startWork(ticket: Ticket): Outcome {
-  recordPreviousThenSet(ticket, TaskStatus.Doing);
+export function startWork(task: Task): Outcome {
+  recordPreviousThenSet(task, TaskStatus.Doing);
   return { accepted: true };
 }
 
-export function completeWork(ticket: Ticket): Outcome {
-  if (ticket.status === TaskStatus.Doing) {
-    recordPreviousThenSet(ticket, TaskStatus.Completed);
+export function completeWork(task: Task): Outcome {
+  if (task.status === TaskStatus.Doing) {
+    recordPreviousThenSet(task, TaskStatus.Completed);
     return { accepted: true };
   }
   return { accepted: false, reason: "complete_work ignored" };
 }
 
-export function deploy(ticket: Ticket): Outcome {
-  if (ticket.status === TaskStatus.Completed) {
-    recordPreviousThenSet(ticket, TaskStatus.Shipped);
+export function deploy(task: Task): Outcome {
+  if (task.status === TaskStatus.Completed) {
+    recordPreviousThenSet(task, TaskStatus.Shipped);
     return { accepted: true };
   }
   return { accepted: false, reason: "deploy ignored" };
 }
 
-export function cancel(ticket: Ticket): Outcome {
-  recordPreviousThenSet(ticket, TaskStatus.Cancelled);
+export function cancel(task: Task): Outcome {
+  recordPreviousThenSet(task, TaskStatus.Cancelled);
   return { accepted: true };
 }
 
-export function ticketSnapshot(ticket: Ticket): string {
-  return JSON.stringify(ticket, null, 2);
+export function taskSnapshot(task: Task): string {
+  return JSON.stringify(task, null, 2);
 }
