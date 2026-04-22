@@ -8,6 +8,7 @@
     "scenario0": "ts-node src/scenario0/run.scenario",
     "scenario1": "ts-node src/scenario1/run.scenario",
     "scenario2": "ts-node src/scenario2/run.scenario",
+    "scenario3": "ts-node src/scenario3/run.scenario",
     "clean": "rm -rf dist coverage"
   },
   "keywords": [
