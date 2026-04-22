@@ -14,7 +14,6 @@ export function runScenario2(): void {
     console.log("snapshot:", task.snapshot());
   };
 
-  // Uses states/events/transitions from scenario1/scrnario.states2.md
   step("Start work", TaskEvent.StartWork);
   step("Submit for testing", TaskEvent.SubmitForTesting);
   step("Tests passed", TaskEvent.TestsPassed);

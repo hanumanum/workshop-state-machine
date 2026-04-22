@@ -54,7 +54,7 @@ export const TASK_TRANSITIONS: readonly TransitionDefinition<TaskState, TaskEven
   { from: TaskState.Testing, event: TaskEvent.TestsFailed, to: TaskState.Doing },
   { from: TaskState.QA, event: TaskEvent.QaRejected, to: TaskState.Doing },
 
-  // Cancel transitions (as in scenario1/scrnario.states2.md)
+  // Cancel transitions (as in scenario1/scenario.states2.md)
   { from: TaskState.Backlog, event: TaskEvent.Cancel, to: TaskState.Cancelled },
   { from: TaskState.Doing, event: TaskEvent.Cancel, to: TaskState.Cancelled },
   { from: TaskState.CodeReview, event: TaskEvent.Cancel, to: TaskState.Cancelled },
