@@ -1,4 +1,4 @@
-# Scenario 1 States
+# Scenario 1.1 States
 
 ```mermaid
 stateDiagram-v2

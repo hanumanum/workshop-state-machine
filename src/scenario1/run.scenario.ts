@@ -5,7 +5,7 @@ import {
   ticketSnapshot,
   startWork,
   type Outcome,
-} from "./ticket.status.changes";
+} from "./task.status.changes";
 
 /** One ticket, one straight line: Backlog → Doing → Completed → Shipped. */
 export function runScenario1(): void {
